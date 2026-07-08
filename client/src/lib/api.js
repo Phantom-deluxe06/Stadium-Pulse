@@ -1,3 +1,5 @@
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 async function handle(res) {
   let body;
   try {
@@ -13,12 +15,12 @@ async function handle(res) {
 }
 
 export async function fetchStadiumState() {
-  const res = await fetch("/api/stadium-state");
+  const res = await fetch(`${BASE_URL}/api/stadium-state`);
   return handle(res);
 }
 
 export async function sendChatMessage(message) {
-  const res = await fetch("/api/chat", {
+  const res = await fetch(`${BASE_URL}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message }),
@@ -27,12 +29,12 @@ export async function sendChatMessage(message) {
 }
 
 export async function fetchOpsSummary(refresh = false) {
-  const res = await fetch(`/api/ops-summary${refresh ? "?refresh=true" : ""}`);
+  const res = await fetch(`${BASE_URL}/api/ops-summary${refresh ? "?refresh=true" : ""}`);
   return handle(res);
 }
 
 export async function submitItinerary(payload) {
-  const res = await fetch("/api/itinerary", {
+  const res = await fetch(`${BASE_URL}/api/itinerary`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
