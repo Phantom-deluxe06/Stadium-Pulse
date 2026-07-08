@@ -1,3 +1,9 @@
+/**
+ * @module routes/itinerary
+ * @description POST /api/itinerary — accepts fan preferences (seat section,
+ * arrival time, interests) and returns a personalized game-day plan
+ * grounded in live stadium state. Falls back gracefully without Gemini.
+ */
 import { Router } from "express";
 import { generateItinerary, isConfigured } from "../lib/gemini.js";
 import { getBestGate } from "../lib/state.js";

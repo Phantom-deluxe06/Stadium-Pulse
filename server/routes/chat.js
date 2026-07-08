@@ -1,3 +1,9 @@
+/**
+ * @module routes/chat
+ * @description POST /api/chat — accepts a fan message, runs it through the
+ * Gemini tool-calling chat flow, and returns a grounded reply with detected
+ * language. Falls back to a plain-data response if Gemini is unavailable.
+ */
 import { Router } from "express";
 import { chatWithAssistant, isConfigured } from "../lib/gemini.js";
 import { getBestGate, getIncidentsNear } from "../lib/state.js";

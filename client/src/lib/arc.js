@@ -6,6 +6,17 @@ function polarToCartesian(cx, cy, r, angleDeg) {
   return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
 }
 
+/**
+ * Build an SVG `<path>` d-attribute string for an annular sector (a "ring
+ * segment" between an inner and outer radius, spanning a clockwise arc).
+ * @param {number} cx - Center X of the ring.
+ * @param {number} cy - Center Y of the ring.
+ * @param {number} innerR - Inner radius.
+ * @param {number} outerR - Outer radius.
+ * @param {number} startAngle - Start angle in degrees (0 = 12 o'clock, clockwise).
+ * @param {number} endAngle - End angle in degrees.
+ * @returns {string} SVG path d-attribute.
+ */
 export function annularSectorPath(cx, cy, innerR, outerR, startAngle, endAngle) {
   const outerStart = polarToCartesian(cx, cy, outerR, startAngle);
   const outerEnd = polarToCartesian(cx, cy, outerR, endAngle);
@@ -22,6 +33,16 @@ export function annularSectorPath(cx, cy, innerR, outerR, startAngle, endAngle) 
   ].join(" ");
 }
 
+/**
+ * Compute the cartesian coordinates of the midpoint along an arc at radius
+ * `r`, halfway between `startAngle` and `endAngle`. Used for label placement.
+ * @param {number} cx - Center X.
+ * @param {number} cy - Center Y.
+ * @param {number} r - Radius.
+ * @param {number} startAngle - Start angle in degrees.
+ * @param {number} endAngle - End angle in degrees.
+ * @returns {{x: number, y: number}} Cartesian midpoint.
+ */
 export function midpoint(cx, cy, r, startAngle, endAngle) {
   return polarToCartesian(cx, cy, r, (startAngle + endAngle) / 2);
 }

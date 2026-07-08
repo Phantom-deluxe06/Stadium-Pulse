@@ -63,6 +63,13 @@ function tick() {
 
 let listeners = [];
 
+/**
+ * Start the 5-second simulation loop that jitters gate waits, crowd
+ * densities, queue lengths, and occasionally adds/resolves incidents.
+ * @param {(snapshot: Object) => void} [onTick] - Optional callback invoked
+ *   with a fresh state snapshot after every tick (used for WebSocket broadcast).
+ * @returns {NodeJS.Timeout} Interval handle.
+ */
 export function startSimulation(onTick) {
   if (onTick) listeners.push(onTick);
   return setInterval(() => {
@@ -72,6 +79,11 @@ export function startSimulation(onTick) {
   }, 5000);
 }
 
+/**
+ * Return a shallow-cloned snapshot of the current stadium state.
+ * Safe to serialize and send to clients without leaking internal refs.
+ * @returns {{gates: Object[], concessions: Object[], incidents: Object[], lastUpdated: string}}
+ */
 export function getState() {
   return {
     gates: state.gates.map((g) => ({ ...g })),
@@ -85,6 +97,11 @@ function norm(s) {
   return String(s || "").toLowerCase().trim();
 }
 
+/**
+ * Find a gate by id or name, using fuzzy matching (substring, numeric).
+ * @param {string} idOrName - Gate id (e.g. "gate-2") or name (e.g. "East Concourse").
+ * @returns {Object|null} Matching gate object, or null if not found.
+ */
 export function findGate(idOrName) {
   const q = norm(idOrName);
   if (!q) return null;
@@ -96,12 +113,22 @@ export function findGate(idOrName) {
   );
 }
 
+/**
+ * Return the single best gate to enter through right now, scored by
+ * `wait_minutes + crowd_density * 0.2` (lower is better).
+ * @returns {Object} The gate object with the lowest congestion score.
+ */
 export function getBestGate() {
   return [...state.gates].sort(
     (a, b) => a.current_wait_minutes + a.crowd_density * 0.2 - (b.current_wait_minutes + b.crowd_density * 0.2)
   )[0];
 }
 
+/**
+ * Find a concession stand by id, name, or a menu item it sells.
+ * @param {string} idOrName - Stand id, name, or a food/drink item keyword.
+ * @returns {Object|null} Matching concession object, or null if not found.
+ */
 export function findConcession(idOrName) {
   const q = norm(idOrName);
   if (!q) return null;
@@ -113,6 +140,12 @@ export function findConcession(idOrName) {
   );
 }
 
+/**
+ * Get active incidents near a location. Falls back to returning all
+ * incidents when `location` is empty or nothing matches.
+ * @param {string} [location] - Location keyword (e.g. "Gate 5", "Section 214").
+ * @returns {Object[]} Array of matching (or all) incident objects.
+ */
 export function getIncidentsNear(location) {
   const q = norm(location);
   if (!q) return state.incidents.map((i) => ({ ...i }));

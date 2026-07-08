@@ -150,3 +150,12 @@ A handful of derived tints (`--night-800`, `--chalk-dim`, `--turf-bright`, `--fl
 - No external database — state lives in memory in `server/lib/state.js`, seeded from `server/stadiumState.json` on boot and reset on restart.
 - WebSocket (`/ws`) pushes state on every simulation tick; the frontend automatically falls back to polling `GET /api/stadium-state` if the socket can't connect. One connection is shared app-wide via `StadiumStateContext`, so the ops dashboard and the incident-alert system both read from the same live feed.
 - All focus states are visible (`:focus-visible` outlines in floodlight) and the fan app is mobile-first responsive; the ops dashboard's two-column layout collapses to one column under 800px.
+
+## Assumptions & Constraints
+
+- **No persistent database** — state lives in memory, seeded from `stadiumState.json` on boot. A restart resets everything to the initial seed, which is intentional for a demo/hackathon context.
+- **Mock data only** — there is no integration with a real stadium system. The simulation loop in `state.js` perturbs numbers every 5 seconds to mimic a live feed.
+- **Single-match scope** — the app is designed around one active game at one venue, not a multi-venue tournament view.
+- **Gemini free tier** — the app is built to run on Gemini's free-tier quota. It degrades gracefully (fallback responses, no crashes) when the API key is missing or quota is exhausted.
+- **No authentication** — this is a prototype. There is no login, no role-based access, and no rate-limiting beyond what Gemini's own API enforces.
+- **Single-language codebase** — the server and client are both JavaScript (ES modules). No TypeScript, no build-time type checking.

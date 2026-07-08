@@ -9,6 +9,10 @@ if (apiKey) {
   genAI = new GoogleGenerativeAI(apiKey);
 }
 
+/**
+ * Whether a valid Gemini API key was provided at startup.
+ * @returns {boolean}
+ */
 export function isConfigured() {
   return Boolean(genAI);
 }
@@ -134,6 +138,13 @@ async function runToolCallingChat(model, userMessage) {
   return result.response.text();
 }
 
+/**
+ * Send a fan message through the tool-calling chat flow and return the
+ * assistant's grounded reply along with the detected language.
+ * @param {string} userMessage - The fan's chat message (already trimmed).
+ * @returns {Promise<{detectedLanguage: string, reply: string}>}
+ * @throws {Error} If the Gemini API key is missing or the call fails.
+ */
 export async function chatWithAssistant(userMessage) {
   if (!genAI) {
     throw new Error("GEMINI_API_KEY is not configured");
@@ -180,6 +191,13 @@ const opsSummarySchema = {
   required: ["summary", "actions"],
 };
 
+/**
+ * Generate an AI ops summary: a situation overview and 2-3 ranked
+ * recommended actions, returned as structured JSON via Gemini's
+ * `responseMimeType: "application/json"` mode.
+ * @returns {Promise<{summary: string, actions: Array<{rank: number, action: string, reason: string}>, generatedAt: string}>}
+ * @throws {Error} If the Gemini API key is missing or the call fails.
+ */
 export async function generateOpsSummary() {
   if (!genAI) {
     throw new Error("GEMINI_API_KEY is not configured");
@@ -208,6 +226,15 @@ Write a plain-English situation summary and 2-3 ranked recommended actions for t
 
 // --- Personalized Itinerary --------------------------------------------------
 
+/**
+ * Generate a personalized game-day itinerary grounded in live stadium state.
+ * @param {Object} params
+ * @param {string} [params.seatSection] - Fan's seat section.
+ * @param {string} [params.arrivalTime] - Planned arrival time.
+ * @param {string[]|string} [params.interests] - Fan interests (e.g. food preferences).
+ * @returns {Promise<{plan: string, generatedAt: string}>}
+ * @throws {Error} If the Gemini API key is missing or the call fails.
+ */
 export async function generateItinerary({ seatSection, arrivalTime, interests }) {
   if (!genAI) {
     throw new Error("GEMINI_API_KEY is not configured");

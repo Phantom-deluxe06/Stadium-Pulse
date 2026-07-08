@@ -22,6 +22,13 @@ function getWsUrl() {
 
 // Live stadium state via WebSocket, with automatic fallback to polling
 // if the socket can't connect (e.g. restrictive proxy/network).
+
+/**
+ * React hook that maintains a live stadium-state snapshot via WebSocket,
+ * automatically falling back to polling `GET /api/stadium-state` every 5 s
+ * if the WebSocket cannot connect. Flips to `"error"` after 15 s with no data.
+ * @returns {{state: Object|null, connection: "connecting"|"live"|"polling"|"error"}}
+ */
 export function useStadiumState() {
   const [state, setState] = useState(null);
   const [connection, setConnection] = useState("connecting"); // connecting | live | polling | error

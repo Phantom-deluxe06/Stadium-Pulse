@@ -1,3 +1,9 @@
+/**
+ * @module routes/opsSummary
+ * @description GET /api/ops-summary — returns an AI-generated situation
+ * summary and ranked recommended actions, with a 15-second in-memory cache
+ * and request coalescing to avoid redundant Gemini calls.
+ */
 import { Router } from "express";
 import { generateOpsSummary, isConfigured } from "../lib/gemini.js";
 
@@ -8,6 +14,11 @@ let cache = null; // { summary, actions, generatedAt }
 let cachedAt = 0;
 let inFlight = null;
 
+/**
+ * Build a static fallback response when the AI summary is unavailable.
+ * @param {string} errorMessage - Description of why the summary failed.
+ * @returns {{summary: string, actions: Array, generatedAt: string, fallback: true, error: string}}
+ */
 function fallbackSummary(errorMessage) {
   return {
     summary: "AI summary is offline right now. Live gate, queue, and incident data below is still current.",
