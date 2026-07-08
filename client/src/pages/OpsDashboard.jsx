@@ -42,11 +42,28 @@ export default function OpsDashboard() {
   }, []);
 
   if (!state) {
+    const isError = connection === "error";
     return (
       <div className="page">
-        <p style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--steel-light)" }}>
-          <span className="spinner spinner--dark" /> Pulling live gate data...
-        </p>
+        {isError ? (
+          <div className="error-banner" style={{ maxWidth: 480 }}>
+            <p><strong>Unable to reach the stadium data server.</strong></p>
+            <p style={{ marginTop: "0.35rem", fontSize: "0.9rem" }}>
+              Check that the backend is running and that <code>VITE_API_BASE_URL</code> is set correctly.
+            </p>
+            <button
+              className="btn btn--ghost"
+              style={{ marginTop: "0.75rem" }}
+              onClick={() => window.location.reload()}
+            >
+              Retry
+            </button>
+          </div>
+        ) : (
+          <p style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--steel-light)" }}>
+            <span className="spinner spinner--dark" /> Pulling live gate data...
+          </p>
+        )}
       </div>
     );
   }
