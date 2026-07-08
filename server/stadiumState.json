@@ -1,0 +1,59 @@
+{
+  "gates": [
+    { "id": "gate-1", "name": "Gate 1 - North Plaza", "current_wait_minutes": 8, "crowd_density": 35 },
+    { "id": "gate-2", "name": "Gate 2 - East Concourse", "current_wait_minutes": 22, "crowd_density": 72 },
+    { "id": "gate-3", "name": "Gate 3 - South Terrace", "current_wait_minutes": 15, "crowd_density": 58 },
+    { "id": "gate-4", "name": "Gate 4 - West Atrium", "current_wait_minutes": 5, "crowd_density": 20 },
+    { "id": "gate-5", "name": "Gate 5 - Riverside", "current_wait_minutes": 30, "crowd_density": 88 },
+    { "id": "gate-6", "name": "Gate 6 - Media Corner", "current_wait_minutes": 11, "crowd_density": 44 }
+  ],
+  "concessions": [
+    {
+      "id": "stand-1",
+      "name": "North Plaza Grill",
+      "queue_length": 6,
+      "item_menu": ["Stadium Burger", "Loaded Fries", "Soft Pretzel", "Bottled Water"]
+    },
+    {
+      "id": "stand-2",
+      "name": "East Concourse Tacos",
+      "queue_length": 14,
+      "item_menu": ["Street Tacos", "Nachos Supreme", "Churros", "Horchata"]
+    },
+    {
+      "id": "stand-3",
+      "name": "South Terrace Noodle Bar",
+      "queue_length": 3,
+      "item_menu": ["Ramen Cup", "Dumplings", "Iced Green Tea"]
+    },
+    {
+      "id": "stand-4",
+      "name": "West Atrium Cafe",
+      "queue_length": 9,
+      "item_menu": ["Espresso", "Croissant", "Fruit Cup", "Bagel Sandwich"]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "location": "Gate 5 - Riverside",
+      "severity": "medium",
+      "description": "Barricade slowing entry flow; staff rerouting fans to adjacent gate.",
+      "timestamp": "2026-07-07T18:02:00.000Z"
+    },
+    {
+      "id": "inc-2",
+      "location": "East Concourse Tacos",
+      "severity": "low",
+      "description": "Card reader offline at one register; cash-only temporarily.",
+      "timestamp": "2026-07-07T18:10:00.000Z"
+    },
+    {
+      "id": "inc-3",
+      "location": "Section 214 Concourse",
+      "severity": "high",
+      "description": "Medical assist in progress; first aid team on site.",
+      "timestamp": "2026-07-07T18:15:00.000Z"
+    }
+  ]
+}
