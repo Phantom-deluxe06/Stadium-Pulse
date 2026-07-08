@@ -66,7 +66,7 @@ Edit `.env` and set:
 
 ```
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-2.5-flash-lite
 PORT=4000
 ```
 
@@ -74,7 +74,7 @@ Get a key from [Google AI Studio](https://aistudio.google.com/apikey). The app *
 
 The server explicitly loads `.env` from the repo root (`server/index.js` resolves the path relative to itself), so it works regardless of which directory the process is launched from.
 
-> **Free-tier quota note**: Gemini's free tier caps at 5 requests/minute per model. Rapid-fire testing across chat, ops summary, and itinerary back-to-back can trip it — the app degrades gracefully into fallback responses when it does, it won't crash.
+> **Free-tier quota note**: Gemini's free tier caps requests per-minute *and* per-day, separately for each model. Quota resets don't carry over between models, so if one model's daily cap gets exhausted from testing, switching `GEMINI_MODEL` to a different model (e.g. `gemini-2.5-flash-lite` vs `gemini-2.5-flash`) gives you a fresh quota bucket immediately instead of waiting for a reset. The app degrades gracefully into fallback responses either way — it won't crash.
 
 ### 3. Run the app (one command)
 
